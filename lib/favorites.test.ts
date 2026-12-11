@@ -26,6 +26,33 @@ describe("parseFavorites", () => {
   });
 });
 
+describe("parseFavorites com providers inválidos", () => {
+  it("descarta providers que não têm o formato esperado", () => {
+    const raw = JSON.stringify([
+      { ...duna, providers: [null, 1, {}, { id: 8, name: "Netflix", logoPath: "/n.jpg" }] },
+    ]);
+    expect(parseFavorites(raw)[0].providers).toEqual([{ id: 8, name: "Netflix", logoPath: "/n.jpg" }]);
+  });
+});
+
+describe("armazenamento bloqueado pelo navegador", () => {
+  it("leitura devolve null e escrita não lança erro", () => {
+    const get = vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new DOMException("blocked", "SecurityError");
+    });
+    const set = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("blocked", "SecurityError");
+    });
+    try {
+      expect(readFavoritesRaw()).toBeNull();
+      expect(() => toggleFavorite(duna)).not.toThrow();
+    } finally {
+      get.mockRestore();
+      set.mockRestore();
+    }
+  });
+});
+
 describe("toggleFavorite", () => {
   it("adiciona e depois remove", () => {
     toggleFavorite(duna);

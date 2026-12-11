@@ -18,7 +18,10 @@ export async function fetchBatch(query: string, startPage: number, deps: BatchDe
 
   for (let scanned = 1; ; scanned++) {
     const { results, totalPages } = await deps.searchMovies(query, page);
-    const providersList = await Promise.all(results.map((r) => deps.getProviders(r.id)));
+    // Uma falha isolada (ex.: 429) conta como "indisponível" em vez de derrubar a leva toda.
+    const providersList = await Promise.all(
+      results.map((r) => deps.getProviders(r.id).catch((): Provider[] => [])),
+    );
 
     results.forEach((raw, i) => {
       const providers = providersList[i];

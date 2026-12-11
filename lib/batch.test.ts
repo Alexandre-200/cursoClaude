@@ -88,4 +88,16 @@ describe("fetchBatch", () => {
     const batch = await pending;
     expect(batch.movies).toHaveLength(3);
   });
+
+  it("falha em um provider não derruba a leva", async () => {
+    const deps: BatchDeps = {
+      searchMovies: async () => ({ results: [movie(1), movie(2)], totalPages: 1 }),
+      getProviders: async (id: number) => {
+        if (id === 1) throw new Error("TMDB 429");
+        return [netflix];
+      },
+    };
+    const batch = await fetchBatch("duna", 1, deps);
+    expect(batch.movies.map((m) => m.id)).toEqual([2]);
+  });
 });

@@ -5,7 +5,11 @@ import { useFavorites } from "@/lib/useFavorites";
 import { MovieCard } from "./MovieCard";
 
 export function FavoritesList() {
-  const { favorites } = useFavorites();
+  const { favorites, ready } = useFavorites();
+
+  if (!ready) {
+    return <p className="text-zinc-500">Carregando favoritos…</p>;
+  }
 
   if (favorites.length === 0) {
     return (

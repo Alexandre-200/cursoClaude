@@ -1,4 +1,5 @@
 import { cleanup, render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Movie } from "@/lib/types";
@@ -37,5 +38,10 @@ describe("FavoritesList", () => {
     await userEvent.click(buttons[0]);
     expect(screen.queryByText("Duna")).toBeNull();
     expect(screen.getByText("Matrix")).toBeTruthy();
+  });
+
+  it("no HTML do servidor não afirma que a lista está vazia", () => {
+    const html = renderToString(<FavoritesList />);
+    expect(html).not.toContain("Você ainda não marcou nenhum filme.");
   });
 });
