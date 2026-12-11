@@ -74,7 +74,7 @@ Os testes ficam ao lado do código (`*.test.ts` / `*.test.tsx`).
 
 ---
 
-### Tarefa 1: Projeto base + funções puras de query e parsing
+### Task 1: Projeto base + funções puras de query e parsing
 
 **Files:**
 - Create (scaffold): projeto Next.js na raiz, `vitest.config.mts`, `.env.example`
@@ -174,7 +174,7 @@ git commit -m "chore: scaffold Next.js app with test setup and TMDB parsing help
 
 ---
 
-### Tarefa 2: Cliente TMDB e lógica de leva
+### Task 2: Cliente TMDB e lógica de leva
 
 **Files:**
 - Create: `lib/tmdb.ts`, `lib/batch.ts`
@@ -239,7 +239,7 @@ git commit -m "feat: TMDB client and batch logic filtering BR subscription avail
 
 ---
 
-### Tarefa 3: Favoritos no localStorage
+### Task 3: Favoritos no localStorage
 
 **Files:**
 - Create: `lib/favorites.ts`, `lib/useFavorites.ts`
@@ -298,7 +298,7 @@ git commit -m "feat: favorites stored in localStorage with cross-tab sync"
 
 ---
 
-### Tarefa 4: Tela de busca com "Carregar mais"
+### Task 4: Tela de busca com "Carregar mais"
 
 **Files:**
 - Create: `app/actions.ts`, `app/loading.tsx`, `app/error.tsx`, `components/Header.tsx`, `components/SearchForm.tsx`, `components/Footer.tsx`, `components/MovieCard.tsx`, `components/FavoriteButton.tsx`, `components/ResultsList.tsx`
@@ -356,7 +356,7 @@ git commit -m "feat: search page with server-side first batch and load more"
 
 ---
 
-### Tarefa 5: Página de favoritos e verificação final
+### Task 5: Página de favoritos e verificação final
 
 **Files:**
 - Create: `app/favoritos/page.tsx`, `components/FavoritesList.tsx`
