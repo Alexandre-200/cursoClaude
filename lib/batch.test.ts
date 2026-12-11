@@ -76,7 +76,7 @@ describe("fetchBatch", () => {
   it("consulta providers em paralelo", async () => {
     const resolvers: Array<(p: Provider[]) => void> = [];
     const getProviders = vi.fn(
-      (_id: number) => new Promise<Provider[]>((resolve) => resolvers.push(resolve)),
+      () => new Promise<Provider[]>((resolve) => resolvers.push(resolve)),
     );
     const deps: BatchDeps = {
       searchMovies: async () => ({ results: [movie(1), movie(2), movie(3)], totalPages: 1 }),
